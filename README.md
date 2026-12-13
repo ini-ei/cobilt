@@ -12,7 +12,7 @@ English | [日本語](https://github.com/ini-ei/cogbias-mt/tree/ja)
 | | |
 |:---|:---|
 | Conference paper | E. Inui and Y. Fukuhara, "Judge Choice Systematically Moves Cognitive-Bias Benchmark Scores: Evidence from CogBias-MT," WI-IAT 2026. The numbers in the paper correspond to release tag [`v1.3-wiiat-cr`](https://github.com/ini-ei/cogbias-mt/tree/v1.3-wiiat-cr). |
-| Japanese version | [`paper/CogBias-MT_WI-IAT2026_ja.pdf`](paper/CogBias-MT_WI-IAT2026_ja.pdf) — the authors' Japanese version of the conference paper (11 pages), with the correction of Sec. II-B described in `SUPPLEMENT.md` S26 applied. |
+| Japanese version | [`paper/CogBias-MT_ja.pdf`](paper/CogBias-MT_ja.pdf) — the authors' Japanese version of the conference paper (11 pages), with the correction of Sec. II-B described in `SUPPLEMENT.md` S26 applied. |
 | Statistical supplement | [`SUPPLEMENT.md`](SUPPLEMENT.md) — per-combination tests, baselines and residuals, robustness checks, errata. |
 
 ## Key findings
