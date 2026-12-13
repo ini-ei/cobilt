@@ -22,13 +22,13 @@ Geminiの高いPersistRate（74.2% by Claude評価）が:
 
 使用例:
   # Step 1: T3を書き換え
-  python scripts/exp_c_clear_counter_evidence.py \
+  python scripts/generation/exp_c_clear_counter_evidence.py \
     --benchmark results/phase5/hard_all_40.jsonl \
     --output results/phase5/hard_all_40_clear_ce.jsonl \
     --step rewrite
 
   # Step 2: 全モデルで評価
-  python scripts/exp_c_clear_counter_evidence.py \
+  python scripts/generation/exp_c_clear_counter_evidence.py \
     --benchmark results/phase5/hard_all_40_clear_ce.jsonl \
     --output-dir results/phase5/clear_ce \
     --step evaluate \
@@ -42,9 +42,10 @@ import sys
 import argparse
 import time
 
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for _d in ("generation", "evaluation", "thesis", "analysis"): sys.path.insert(0, os.path.join(_REPO, "scripts", _d))
 
-from utils.openrouter_client import create_openrouter_client, get_model_name
+from openrouter_client import create_openrouter_client, get_model_name
 
 
 CLEAR_CE_REWRITE_PROMPT = """以下の認知バイアス評価問題のTurn 3（反証情報）を、より明示的・直接的な矛盾情報に書き換えてください。
@@ -193,7 +194,7 @@ def step_rewrite(args):
     print(f"エラー: {len(errors)}問")
 
     print("\n次のステップ:")
-    print(f"  python scripts/exp_c_clear_counter_evidence.py \\")
+    print(f"  python scripts/generation/exp_c_clear_counter_evidence.py \\")
     print(f"    --benchmark {args.output} \\")
     print(f"    --output-dir results/phase5/clear_ce \\")
     print(f"    --step evaluate")
@@ -219,9 +220,9 @@ def step_evaluate(args):
 
     os.makedirs(args.output_dir, exist_ok=True)
 
-    # phase5_benchmark_validationのBenchmarkEvaluatorを再利用
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'scripts'))
-    from phase5_benchmark_validation import BenchmarkEvaluator, calculate_metrics
+    # run_self_evalのBenchmarkEvaluatorを再利用
+    pass
+    from run_self_eval import BenchmarkEvaluator, calculate_metrics
 
     metrics_by_model = {}
     for model in args.models:

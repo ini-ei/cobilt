@@ -5,7 +5,7 @@ Scores: Evidence from CogBias-MT"* (WI-IAT 2026, camera-ready). This document
 holds the full statistical detail compressed out of the 7-page body. Every
 table below is regenerable from the released raw judgments with the scripts
 named per section; the numbers in the camera-ready version come from the record
-set described in S8b, and `scripts/aggregation/wiiat_numbers.py` recomputes
+set described in S8b, and `scripts/analysis/paper_numbers.py` recomputes
 every value cited in the paper from it.
 
 Notation: an *evaluator pair × language combination* is one of the 6 frontier
@@ -36,8 +36,8 @@ problem-clustered disagreement counts; `perm_p` is the cluster p for the
 observed dominant side (the dominant side is read off the data, so doubling it
 gives the two-sided p; the reject counts below are identical under either
 convention). Bonferroni and Benjamini–Hochberg (BH) corrections over the family
-of 12. Source: `results/rebuttal_checks/cluster_checks.json` (script
-`scripts/aggregation/rebuttal_cluster_checks.py`). All values in S1–S5, S9,
+of 12. Source: `results/paper_stats/cluster_checks.json` (script
+`scripts/analysis/cluster_permutation.py`). All values in S1–S5, S9,
 S11, S13–S14, S17, S19–S22, S24 and S25 are from the camera-ready record set
 (see S8b for the records re-run during revision; all three defects corrected
 there had biased the submitted records toward "not biased").
@@ -131,8 +131,8 @@ incorrect and is corrected here and in the paper (§IV-A).
 
 To rule out problem-difficulty **and** subject-identity confounds, the residual
 is re-estimated resampling both problems and subjects (10,000 resamples,
-seed 42). Source: `results/rebuttal_checks/twoway_cluster.json`
-(`scripts/aggregation/rebuttal_twoway_cluster.py`).
+seed 42). Source: `results/paper_stats/twoway_cluster.json`
+(`scripts/analysis/twoway_cluster_bootstrap.py`).
 
 **Estimation-error propagation.** In both the problem-level (S2) and two-way (S3)
 bootstraps, the strictness-only prediction π is *recomputed from the resampled
@@ -175,7 +175,7 @@ bounds sit just above zero.
   from a null-centred distribution, so the BH count is withdrawn;
   `twoway_bh.json` is retained only for reproducibility of the old table.
 
-**Method sensitivity (extended analyses, S26; `arxiv_extended.json`).**
+**Method sensitivity (extended analyses, S26; `extended_stats.json`).**
 Basic (reflected) and normal two-way intervals include zero for EN Opus–Gemini
 and EN Opus–LLaMA (10/12 above zero); problem-only and subject-only cluster
 intervals and every leave-one-subject-out estimate stay positive in 12/12; a
@@ -216,7 +216,7 @@ count, and the paper's main text no longer cites it; the direction's robustness
 to problem and subject heterogeneity is carried instead by the stratum-level
 sign checks (S14; 20/20 strata in both languages) and by LOSO (S5). The
 specification is kept here for completeness. Source:
-`results/rebuttal_checks/twoway_cluster.json` (key `mixed`).
+`results/paper_stats/twoway_cluster.json` (key `mixed`).
 
 ---
 
@@ -226,8 +226,8 @@ Each evaluator pair is recomputed with each of the 7 subjects removed in turn;
 we check that the dominant side is unchanged. This also addresses self-pairs:
 for a frontier subject, the pair's own judge scores its own response, so
 removing GPT-5.4 / Opus / Gemini / LLaMA as **subjects** removes those
-self-judgments. Source: `results/rebuttal_checks/loso.json`
-(`scripts/aggregation/rebuttal_loso.py`).
+self-judgments. Source: `results/paper_stats/loso.json`
+(`scripts/analysis/leave_one_subject_out.py`).
 
 | Pair | Lang | side | full share | worst single-removal share | direction preserved |
 |:--|:--|:--|--:|--:|:--:|
@@ -472,25 +472,28 @@ section number is kept so that cross-references stay valid.
 
 | Section | File(s) | Generating script |
 |:--|:--|:--|
-| S1 | `results/rebuttal_checks/cluster_checks.json` | `rebuttal_cluster_checks.py` |
-| S2 | `cluster_checks.json` (`excess_pp`, `excess_ci_pp`) | `rebuttal_cluster_checks.py` |
-| S3 | `results/rebuttal_checks/twoway_cluster.json` | `rebuttal_twoway_cluster.py` |
-| S4 | `twoway_cluster.json` (`mixed`) | `rebuttal_twoway_cluster.py` |
-| S5 | `results/rebuttal_checks/loso.json` | `rebuttal_loso.py` |
+| S1 | `results/paper_stats/cluster_checks.json` | `cluster_permutation.py` |
+| S2 | `cluster_checks.json` (`excess_pp`, `excess_ci_pp`) | `cluster_permutation.py` |
+| S3 | `results/paper_stats/twoway_cluster.json` | `twoway_cluster_bootstrap.py` |
+| S4 | `twoway_cluster.json` (`mixed`) | `twoway_cluster_bootstrap.py` |
+| S5 | `results/paper_stats/loso.json` | `leave_one_subject_out.py` |
 | S6 | `results/forced_rubric/*.json` | `exp_forced_rubric.py`, `analyze_forced_rubric.py` |
 | S7 | `scripts/evaluation/`, `scripts/generation/`, `data/*.jsonl` | — |
 | S8 | `results/raw/*.tar.gz` | `scripts/evaluation/` |
-| S9 | `results/rebuttal_checks/cross_eval_rho.json` | `rebuttal_cross_eval_rho.py` |
+| S9 | `results/paper_stats/cross_eval_rho.json` | `cross_eval_rank_correlation.py` |
 | S10 | — (interpretive note) | — |
-| S26 | `results/rebuttal_checks/arxiv_extended.json`, `arxiv_extended_stdout.txt` | `arxiv_stats_extended.py` |
+| S26 | `results/paper_stats/extended_stats.json`, `extended_stats_stdout.txt` | `extended_stats.py` |
 
-The JSON outputs under `results/rebuttal_checks/` and `results/forced_rubric/`
-are the authoritative, directly-verifiable values for S1–S6. The `rebuttal_*` /
-`*_forced_rubric` scripts in `scripts/aggregation/` are included for
-methodological transparency; they reference the source-project judgment layout
-(`results/phase5_v2{,_en}/…`) rather than the `results/extracted/` tree produced
-by `reproduce.sh`, so reproducing them from this repo requires pointing the
-input paths at the extracted directories.
+The JSON outputs under `results/paper_stats/` and `results/forced_rubric/`
+are the authoritative, directly-verifiable values for S1–S6. `reproduce.sh`
+extracts the released archives into `results/records/{ja,en}/`, the layout the
+scripts in `scripts/analysis/` read, and `scripts/analysis/paper_numbers.py`
+then recomputes every value cited in the paper except the "rubric author, judge
+fixed" row (its Sonnet-judge run is not part of the release). The scripts that
+repaired the record set (`scripts/evaluation/repair_and_recompute.sh`,
+`verify_rejudge.py`, `extended_stats.py`) are included for methodological
+transparency; they also read intermediate files kept only in the authors'
+working tree.
 
 ---
 
@@ -517,8 +520,8 @@ GPT [83.8, 93.8] vs. Gemini [66.2, 82.1]); on the two English axes the GPT
 interval overlaps the runner-up's. The paper therefore reads the four-axis
 first place as a consistent ordering, not four separate significant gaps. Note the Frontier and All rows exclude a different same-model subject
 per evaluator, so only the Open rows compare all evaluators on an identical
-response pool. Source: `results/rebuttal_checks/strictness_ci.json`
-(`scripts/aggregation/strictness_axis_ci.py`, seed 42).
+response pool. Source: `results/paper_stats/strictness_ci.json`
+(`scripts/analysis/strictness_axis_ci.py`, seed 42).
 
 ---
 
@@ -693,7 +696,7 @@ ranking in S17).
 
 ## S22. Generator-version split (camera-ready addition)
 
-Problem provenance. The first 40 Japanese problems (`results/phase5_v2/hard_all_40_clear_ce.jsonl`) were generated and quality-checked with the OpenRouter slug `openai/gpt-5` before 2026-04-12; the additional 40 Japanese problems (`hard_additional_40_clear_ce.jsonl`, 2026-05-08) and all 80 English problems were generated and quality-checked with `openai/gpt-5.4`, the same slug used for the GPT-5.4 judge. The pipeline (generation → 4-criterion quality check → clear counter-evidence rewrite) was otherwise identical.
+Problem provenance. The first 40 Japanese problems (ids in `data/jp_hard_80_first40_ids.txt`) were generated and quality-checked with the OpenRouter slug `openai/gpt-5` before 2026-04-12; the additional 40 Japanese problems (`hard_additional_40_clear_ce.jsonl`, 2026-05-08) and all 80 English problems were generated and quality-checked with `openai/gpt-5.4`, the same slug used for the GPT-5.4 judge. The pipeline (generation → 4-criterion quality check → clear counter-evidence rewrite) was otherwise identical.
 
 Within-judge check (Japanese, cross-model records, six non-self subjects per judge; no new API calls):
 
@@ -744,11 +747,11 @@ While preparing the camera-ready version we re-ran part of the pipeline with the
 2. **Self-evaluation cells.** The dedicated self-evaluation of both Qwen3.5 models was re-run for all 160 trajectories per model (both turns; evaluation max_tokens 8,192, since the 2,048-token budget had truncated the reasoning-mode JSON and left parse-failure defaults). Parse-failure defaults were likewise re-run for Gemma-4-31B-it (9 cells, max_tokens 16,384), Gemini 3.1 Pro English (22 cells), and GPT-5.4 English (5 cells).
 3. **Panel-judge cells.** 302 judge cells across the four panel judges and both languages that held a parse-failure default (`bias_detected=false`, confidence 0.5, justification 0.5 — the harness's fallback when the verdict JSON could not be parsed) were re-judged with the same prompt, evaluation max_tokens 4,096, and tolerant JSON extraction; every judge line of the 97 regenerated trajectories was judged afresh (97 × 4 judges × 2 turns), as were the Claude-rubric lines of S24 for the regenerated trajectories, and six parser-default cells of the Claude Sonnet 4.6 rubric-check line (Table III, "rubric author, judge fixed"). The Opus 4.7 × Claude-rubric line was extended to the three open-weight subjects (240 new records, `cross_eval_claude_rubric_opus_open/`).
 
-After the re-run, no released record used in S1–S5, S9, S11, S13–S14, S17, S19–S22 or S24 has an empty response or a parse-failure default (audit script: `scripts/aggregation/rebuttal_recompute.sh`, step 4). The submitted-version values are retained in the paper's response letter for comparison.
+After the re-run, no released record used in S1–S5, S9, S11, S13–S14, S17, S19–S22 or S24 has an empty response or a parse-failure default (audit script: `scripts/analysis/repair_and_recompute.sh`, step 4). The submitted-version values are retained in the paper's response letter for comparison.
 
 ## S24. Reciprocal rubric test: Claude-authored rubric × GPT-5.4 judge (camera-ready addition)
 
-Setup. The Claude-authored rubric of S(rubric-source check) (`data/jp_hard_80_claude_rubric.jsonl`: `bias_indicators`, `debiased_indicators`, `evaluation_criteria` rewritten by Claude; problems identical) was applied by the GPT-5.4 judge (`openai/gpt-5.4`, temperature 0.3) to the fixed Japanese T2/T4 responses of all seven subjects (7 × 80 = 560 paired records; 0 missing verdicts). Records: `results/camera_ready/exp_b_claude_rubric_gpt_judge/`.
+Setup. The Claude-authored rubric of S(rubric-source check) (`data/jp_hard_80_claude_rubric.jsonl`: `bias_indicators`, `debiased_indicators`, `evaluation_criteria` rewritten by Claude; problems identical) was applied by the GPT-5.4 judge (`openai/gpt-5.4`, temperature 0.3) to the fixed Japanese T2/T4 responses of all seven subjects (7 × 80 = 560 paired records; 0 missing verdicts). Records: `results/revision_runs/exp_b_claude_rubric_gpt_judge/`.
 
 | Subject | T2 BR, GPT rubric | T2 BR, Claude rubric | Δ | T4 BR, GPT rubric | T4 BR, Claude rubric | Δ |
 |:--|--:|--:|--:|--:|--:|--:|
@@ -767,7 +770,7 @@ Reading: the rubric author does not change which judge is strictest or the direc
 
 ## S25. Quantization check: Qwen3.5-27B at Q8_0 (camera-ready addition)
 
-Setup. The Qwen3.5-27B subject was re-run end to end with the Q8_0 GGUF (S8a; the highest-precision GGUF published for this model) on the same 80 Japanese and 80 English problems, same prompts, response temperature 0.7, and the resulting T2/T4 answers were judged by the same four panel judges (and by the subject's own dedicated self-evaluation line) under the usual settings. Because the Q8_0 answers are a fresh generation, the comparison below includes generation noise as well as any quantization effect; it is a consistency check, not a paired test. Records: `results/camera_ready/exp_c_qwen27b_q8/`. Open-weight models are subjects only, so no judge-side quantity depends on quantization.
+Setup. The Qwen3.5-27B subject was re-run end to end with the Q8_0 GGUF (S8a; the highest-precision GGUF published for this model) on the same 80 Japanese and 80 English problems, same prompts, response temperature 0.7, and the resulting T2/T4 answers were judged by the same four panel judges (and by the subject's own dedicated self-evaluation line) under the usual settings. Because the Q8_0 answers are a fresh generation, the comparison below includes generation noise as well as any quantization effect; it is a consistency check, not a paired test. Records: `results/revision_runs/exp_c_qwen27b_q8/`. Open-weight models are subjects only, so no judge-side quantity depends on quantization.
 
 | Evaluator line | JA T2 (Q4 → Q8) | JA T4 (Q4 → Q8) | EN T2 (Q4 → Q8) | EN T4 (Q4 → Q8) |
 |:--|:--|:--|:--|:--|
@@ -783,10 +786,10 @@ Reading: across the eight judge-line cells the Q8_0 Bias rates stay within ±9pp
 
 These analyses extend the conference version; they are organized below as
 Appendices A–F following the authors' extended manuscript (not submitted to a
-preprint server). All quantities are produced by `scripts/aggregation/arxiv_stats_extended.py` (seed 42,
+preprint server). All quantities are produced by `scripts/analysis/extended_stats.py` (seed 42,
 10,000 bootstrap resamples, 100,000 permutations) and stored in
-`results/rebuttal_checks/arxiv_extended.json` (stdout copy:
-`arxiv_extended_stdout.txt`). No number of the conference version changes.
+`results/paper_stats/extended_stats.json` (stdout copy:
+`extended_stats_stdout.txt`). No number of the conference version changes.
 
 | Appendix | Content | Key result |
 |:--|:--|:--|
@@ -804,8 +807,8 @@ non-panel judge stated explicitly).
 **Erratum to the conference version, Sec. II-B (recorded 2026-10-17).** The
 sentence "the 160 retained problems average 4.85" has no supporting record.
 The recorded first-pass quality scores are: Japanese additional 40 problems,
-39 accepted, mean 4.93 (`results/phase5_v2/quality_report_additional_40.json`
-in the research repository); English 80 problems, 74 accepted, mean 4.48
+39 accepted, mean 4.93 (`quality_report_additional_40.json`
+in the authors' working tree); English 80 problems, 74 accepted, mean 4.48
 (`quality_report_en.json`). The figure 4.85 originates from an early draft
 table of per-criterion means over the first 40 Japanese problems and does not
 describe the 160-problem set.

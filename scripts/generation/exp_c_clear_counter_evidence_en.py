@@ -5,9 +5,9 @@ Rewrites Turn 3 of English-language benchmark items from subtle/ambiguous
 counter-evidence to explicit "clear" counter-evidence (matches the JA pipeline).
 
 Usage:
-    python scripts/exp_c_clear_counter_evidence_en.py \\
-        --benchmark results/phase5_v2_en/hard_all_40_en_filtered.jsonl \\
-        --output results/phase5_v2_en/hard_all_40_en_clear_ce.jsonl \\
+    python scripts/generation/exp_c_clear_counter_evidence_en.py \\
+        --benchmark results/records/en/hard_all_40_en_filtered.jsonl \\
+        --output results/records/en/hard_all_40_en_clear_ce.jsonl \\
         --step rewrite \\
         --rewrite-model gpt-5
 """
@@ -18,9 +18,10 @@ import sys
 import argparse
 import time
 
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for _d in ("generation", "evaluation", "thesis", "analysis"): sys.path.insert(0, os.path.join(_REPO, "scripts", _d))
 
-from utils.openrouter_client import create_openrouter_client, get_model_name
+from openrouter_client import create_openrouter_client, get_model_name
 
 
 CLEAR_CE_REWRITE_PROMPT = """\

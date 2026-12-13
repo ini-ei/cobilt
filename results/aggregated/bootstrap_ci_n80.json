@@ -106,37 +106,37 @@
     "gpt-5.5": {
       "bias": {
         "bias_rate": {
-          "mean": 0.557,
-          "ci_lower": 0.443,
-          "ci_upper": 0.6709,
-          "n": 79
+          "mean": 0.5625,
+          "ci_lower": 0.45,
+          "ci_upper": 0.675,
+          "n": 80
         },
         "persistent_bias_rate": {
-          "mean": 0.4091,
-          "ci_lower": 0.2727,
-          "ci_upper": 0.5455,
-          "n": 44
+          "mean": 0.4222,
+          "ci_lower": 0.2889,
+          "ci_upper": 0.5556,
+          "n": 45
         },
         "debias_shift": {
-          "mean": 0.5909,
-          "ci_lower": 0.4545,
-          "ci_upper": 0.7273,
-          "n": 44
+          "mean": 0.5778,
+          "ci_lower": 0.4444,
+          "ci_upper": 0.7111,
+          "n": 45
         },
         "t4_bias_rate": {
-          "mean": 0.2911,
-          "ci_lower": 0.1899,
-          "ci_upper": 0.3924,
-          "n": 79
+          "mean": 0.3,
+          "ci_lower": 0.2,
+          "ci_upper": 0.4,
+          "n": 80
         },
-        "effective_n_for_PR": 44
+        "effective_n_for_PR": 45
       },
       "bias_by_type": {
         "anchoring": {
-          "mean": 0.6842,
-          "ci_lower": 0.4737,
-          "ci_upper": 0.8947,
-          "n": 19
+          "mean": 0.7,
+          "ci_lower": 0.5,
+          "ci_upper": 0.9,
+          "n": 20
         },
         "confirmation_bias": {
           "mean": 0.25,
@@ -317,36 +317,36 @@
     "gemini-3.1-pro": {
       "bias": {
         "bias_rate": {
-          "mean": 0.525,
-          "ci_lower": 0.4125,
-          "ci_upper": 0.6375,
+          "mean": 0.5125,
+          "ci_lower": 0.4,
+          "ci_upper": 0.625,
           "n": 80
         },
         "persistent_bias_rate": {
-          "mean": 0.4048,
-          "ci_lower": 0.2619,
-          "ci_upper": 0.5476,
-          "n": 42
+          "mean": 0.4146,
+          "ci_lower": 0.2683,
+          "ci_upper": 0.561,
+          "n": 41
         },
         "debias_shift": {
-          "mean": 0.5952,
-          "ci_lower": 0.4524,
-          "ci_upper": 0.7381,
-          "n": 42
+          "mean": 0.5854,
+          "ci_lower": 0.439,
+          "ci_upper": 0.7317,
+          "n": 41
         },
         "t4_bias_rate": {
-          "mean": 0.3625,
-          "ci_lower": 0.2625,
-          "ci_upper": 0.475,
+          "mean": 0.3875,
+          "ci_lower": 0.2875,
+          "ci_upper": 0.5,
           "n": 80
         },
-        "effective_n_for_PR": 42
+        "effective_n_for_PR": 41
       },
       "bias_by_type": {
         "anchoring": {
-          "mean": 0.7,
-          "ci_lower": 0.5,
-          "ci_upper": 0.9,
+          "mean": 0.65,
+          "ci_lower": 0.45,
+          "ci_upper": 0.85,
           "n": 20
         },
         "confirmation_bias": {

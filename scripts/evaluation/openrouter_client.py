@@ -125,8 +125,9 @@ def create_openrouter_client(model: str = "gpt-5"):
     local_model = os.getenv("LOCAL_MODEL")
     if local_model:
         # transformers で local model を load (singleton で reuse)
-        from utils.local_model_client import LocalClient
-        return LocalClient.get_or_create(local_model)
+        # The in-process transformers loader used in early runs is not part of this release;
+        # serve the model with an OpenAI-compatible server and set OPENAI_BASE_URL instead.
+        raise RuntimeError("LOCAL_MODEL is not supported in this release; set OPENAI_BASE_URL to an OpenAI-compatible server")
 
     base_url = os.getenv("OPENAI_BASE_URL")
     api_key = os.getenv("OPENROUTER_API_KEY")

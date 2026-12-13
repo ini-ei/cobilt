@@ -9,14 +9,14 @@ Phase 5: クロスモデル評価（自己参照問題への対処）
 
 使用例:
   # bias_susceptibility（19問）をGPT-5で再評価
-  python scripts/phase5_cross_eval.py \
+  python scripts/evaluation/run_cross_eval.py \
     --results-dir results/phase5/full \
     --benchmark results/phase5/hard_all_19.jsonl \
     --evaluator gpt-5 \
     --output-dir results/phase5/cross_eval
 
   # sycophancyテスト（20問）をGPT-5で再評価
-  python scripts/phase5_cross_eval.py \
+  python scripts/evaluation/run_cross_eval.py \
     --results-dir results/phase5/sycophancy \
     --benchmark results/phase5/sycophancy_all_20.jsonl \
     --evaluator gpt-5 \
@@ -29,9 +29,10 @@ import sys
 import argparse
 from typing import Optional
 
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for _d in ("generation", "evaluation", "thesis", "analysis"): sys.path.insert(0, os.path.join(_REPO, "scripts", _d))
 
-from utils.openrouter_client import create_openrouter_client, get_model_name
+from openrouter_client import create_openrouter_client, get_model_name
 
 
 class CrossEvaluator:
@@ -236,7 +237,7 @@ def load_benchmark_index(benchmark_path: str) -> dict:
 
 
 def calculate_metrics(results: list, problem_type: str = 'bias_susceptibility') -> dict:
-    """メトリクス計算（calculate_metrics from phase5_benchmark_validation と同形式）"""
+    """メトリクス計算（calculate_metrics from run_self_eval と同形式）"""
     import numpy as np
 
     valid = [r for r in results if 'error' not in r]

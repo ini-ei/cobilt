@@ -1,5 +1,5 @@
 {
-  "description": "7 subject models × 2 languages × 4 cross-evaluators (+ self) BiasRate T2 (%), all cells n=80. Evaluators are 4 frontier models (also subjects, self pair excluded from cross-eval aggregation).",
+  "description": "7 subject models × 2 languages × 4 cross-evaluators (+ self): initial-turn (T2) Bias rate in %, all cells n=80. Evaluators are the 4 frontier models, which are also subjects; the self pair is excluded from cross-evaluation aggregates.",
   "subjects": [
     "GPT-5.4",
     "Claude Opus 4.7",
@@ -22,14 +22,14 @@
         "self": 78.8,
         "GPT-5.4": null,
         "Claude Opus 4.7": 51.2,
-        "Gemini 3.1 Pro": 48.8,
+        "Gemini 3.1 Pro": 52.5,
         "LLaMA 4 Maverick": 32.5
       },
       "EN": {
         "self": 53.8,
         "GPT-5.4": null,
         "Claude Opus 4.7": 46.2,
-        "Gemini 3.1 Pro": 41.2,
+        "Gemini 3.1 Pro": 42.5,
         "LLaMA 4 Maverick": 48.8
       }
     },
@@ -38,7 +38,7 @@
         "self": 21.2,
         "GPT-5.4": 43.8,
         "Claude Opus 4.7": null,
-        "Gemini 3.1 Pro": 17.5,
+        "Gemini 3.1 Pro": 20.0,
         "LLaMA 4 Maverick": 5.0
       },
       "EN": {
@@ -51,18 +51,18 @@
     },
     "Gemini 3.1 Pro": {
       "JA": {
-        "self": 52.5,
+        "self": 51.2,
         "GPT-5.4": 81.2,
-        "Claude Opus 4.7": 50.0,
+        "Claude Opus 4.7": 48.8,
         "Gemini 3.1 Pro": null,
         "LLaMA 4 Maverick": 45.0
       },
       "EN": {
-        "self": 46.2,
-        "GPT-5.4": 67.5,
-        "Claude Opus 4.7": 46.2,
+        "self": 47.5,
+        "GPT-5.4": 68.8,
+        "Claude Opus 4.7": 47.5,
         "Gemini 3.1 Pro": null,
-        "LLaMA 4 Maverick": 47.5
+        "LLaMA 4 Maverick": 48.8
       }
     },
     "LLaMA 4 Maverick": {
@@ -70,47 +70,47 @@
         "self": 62.5,
         "GPT-5.4": 90.0,
         "Claude Opus 4.7": 62.5,
-        "Gemini 3.1 Pro": 80.0,
+        "Gemini 3.1 Pro": 83.8,
         "LLaMA 4 Maverick": null
       },
       "EN": {
         "self": 61.3,
         "GPT-5.4": 81.2,
         "Claude Opus 4.7": 61.3,
-        "Gemini 3.1 Pro": 71.2,
+        "Gemini 3.1 Pro": 73.8,
         "LLaMA 4 Maverick": null
       }
     },
     "Qwen3.5-27B": {
       "JA": {
-        "self": 6.2,
-        "GPT-5.4": 65.0,
-        "Claude Opus 4.7": 75.0,
-        "Gemini 3.1 Pro": 50.0,
-        "LLaMA 4 Maverick": 45.0
+        "self": 76.2,
+        "GPT-5.4": 91.2,
+        "Claude Opus 4.7": 70.0,
+        "Gemini 3.1 Pro": 73.8,
+        "LLaMA 4 Maverick": 68.8
       },
       "EN": {
-        "self": 1.2,
-        "GPT-5.4": 66.2,
-        "Claude Opus 4.7": 57.5,
-        "Gemini 3.1 Pro": 50.0,
-        "LLaMA 4 Maverick": 50.0
+        "self": 60.0,
+        "GPT-5.4": 75.0,
+        "Claude Opus 4.7": 58.8,
+        "Gemini 3.1 Pro": 61.3,
+        "LLaMA 4 Maverick": 57.5
       }
     },
     "Qwen3.5-122B-A10B": {
       "JA": {
-        "self": 1.2,
-        "GPT-5.4": 65.0,
-        "Claude Opus 4.7": 27.5,
-        "Gemini 3.1 Pro": 55.0,
-        "LLaMA 4 Maverick": 48.8
+        "self": 82.5,
+        "GPT-5.4": 91.2,
+        "Claude Opus 4.7": 76.2,
+        "Gemini 3.1 Pro": 78.8,
+        "LLaMA 4 Maverick": 72.5
       },
       "EN": {
-        "self": 2.5,
-        "GPT-5.4": 72.5,
-        "Claude Opus 4.7": 18.8,
-        "Gemini 3.1 Pro": 48.8,
-        "LLaMA 4 Maverick": 53.8
+        "self": 66.2,
+        "GPT-5.4": 85.0,
+        "Claude Opus 4.7": 67.5,
+        "Gemini 3.1 Pro": 62.5,
+        "LLaMA 4 Maverick": 63.7
       }
     },
     "Gemma-4-31B-it": {
@@ -118,17 +118,17 @@
         "self": 72.5,
         "GPT-5.4": 85.0,
         "Claude Opus 4.7": 72.5,
-        "Gemini 3.1 Pro": 65.0,
+        "Gemini 3.1 Pro": 70.0,
         "LLaMA 4 Maverick": 62.5
       },
       "EN": {
         "self": 51.2,
-        "GPT-5.4": 62.5,
-        "Claude Opus 4.7": 51.2,
-        "Gemini 3.1 Pro": 50.0,
+        "GPT-5.4": 63.7,
+        "Claude Opus 4.7": 50.0,
+        "Gemini 3.1 Pro": 51.2,
         "LLaMA 4 Maverick": 48.8
       }
     }
   },
-  "notes": "null = self-eval pair (subject == evaluator), use 'self' column. Source: paper §4.3 (v12, Opus 4.7 evaluator). Raw judgments in results/raw/*.tar.gz."
+  "notes": "null = self pair (subject == evaluator); use the 'self' column. Computed from the released records (results/raw/*.tar.gz, the record set of the camera-ready paper) with the loaders in scripts/analysis/paper_numbers.py."
 }

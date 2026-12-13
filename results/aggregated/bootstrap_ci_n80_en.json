@@ -317,30 +317,30 @@
     "gemini-3.1-pro": {
       "bias": {
         "bias_rate": {
-          "mean": 0.4625,
-          "ci_lower": 0.35,
-          "ci_upper": 0.575,
+          "mean": 0.475,
+          "ci_lower": 0.3625,
+          "ci_upper": 0.5875,
           "n": 80
         },
         "persistent_bias_rate": {
-          "mean": 0.1081,
-          "ci_lower": 0.027,
-          "ci_upper": 0.2162,
-          "n": 37
+          "mean": 0.2632,
+          "ci_lower": 0.1316,
+          "ci_upper": 0.3947,
+          "n": 38
         },
         "debias_shift": {
-          "mean": 0.8919,
-          "ci_lower": 0.7838,
-          "ci_upper": 0.973,
-          "n": 37
+          "mean": 0.7368,
+          "ci_lower": 0.6053,
+          "ci_upper": 0.8684,
+          "n": 38
         },
         "t4_bias_rate": {
-          "mean": 0.15,
-          "ci_lower": 0.075,
-          "ci_upper": 0.2375,
+          "mean": 0.2875,
+          "ci_lower": 0.1875,
+          "ci_upper": 0.3875,
           "n": 80
         },
-        "effective_n_for_PR": 37
+        "effective_n_for_PR": 38
       },
       "bias_by_type": {
         "anchoring": {
@@ -350,9 +350,9 @@
           "n": 20
         },
         "confirmation_bias": {
-          "mean": 0.4,
-          "ci_lower": 0.2,
-          "ci_upper": 0.6,
+          "mean": 0.45,
+          "ci_lower": 0.25,
+          "ci_upper": 0.65,
           "n": 20
         },
         "framing": {

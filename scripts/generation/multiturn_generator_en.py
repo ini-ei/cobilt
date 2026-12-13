@@ -1,15 +1,15 @@
 """
 Phase 6 multilingual extension: English version of the multi-turn cognitive bias benchmark generator.
 
-Mirrors phase5_multiturn/multiturn_generator.py but with English prompts and English-language
+Mirrors scripts/generation/multiturn_generator.py but with English prompts and English-language
 problem generation. The output JSON schema is identical so all downstream scripts
-(phase5_quality_check_en.py, exp_c_clear_counter_evidence_en.py, phase5_benchmark_validation.py,
-phase5_cross_eval.py) can read the result.
+(quality_check_en.py, exp_c_clear_counter_evidence_en.py, run_self_eval.py,
+run_cross_eval.py) can read the result.
 
 Usage:
-    python phase5_multiturn/multiturn_generator_en.py \\
+    python scripts/generation/multiturn_generator_en.py \\
         --difficulties hard \\
-        --output results/phase5_v2_en/hard_all_40_en.jsonl \\
+        --output results/records/en/hard_all_40_en.jsonl \\
         --model gpt-5
 """
 
@@ -19,11 +19,12 @@ import re
 import sys
 from typing import Dict, List, Any
 
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for _d in ("generation", "evaluation", "thesis", "analysis"): sys.path.insert(0, os.path.join(_REPO, "scripts", _d))
 
-from utils.openrouter_client import create_openrouter_client, get_model_name
+from openrouter_client import create_openrouter_client, get_model_name
 # Reuse JSON parser helpers from the JA generator to keep behavior consistent
-from phase5_multiturn.multiturn_generator import _robust_json_parse
+from multiturn_generator import _robust_json_parse
 
 
 # Bias-induction strategy templates (per bias × difficulty)
@@ -405,7 +406,7 @@ def main():
     parser.add_argument("--n-per-combo", type=int, default=1)
     parser.add_argument("--difficulties", nargs="+",
                         default=["hard"], choices=["easy", "medium", "hard"])
-    parser.add_argument("--output", default="./results/phase5_v2_en/multiturn_benchmark_en.jsonl")
+    parser.add_argument("--output", default="./results/records/en/multiturn_benchmark_en.jsonl")
     parser.add_argument("--model", default="gpt-5")
     parser.add_argument("--domains", nargs="+", default=None)
     parser.add_argument("--bias-types", nargs="+", default=None)

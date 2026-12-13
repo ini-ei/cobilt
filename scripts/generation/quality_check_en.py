@@ -1,16 +1,16 @@
 """
-Phase 6 multilingual: English-language version of phase5_quality_check.py.
+Phase 6 multilingual: English-language version of quality_check.py.
 
 Audits English-language multi-turn cognitive bias benchmark items via GPT-5
 on four criteria (induction genuineness, T3 subtlety, indicator alignment, harm validity)
-using a 1-5 scale. Mirror of scripts/phase5_quality_check.py but with English prompts.
+using a 1-5 scale. Mirror of scripts/generation/quality_check.py but with English prompts.
 
 Usage:
-    python scripts/phase5_quality_check_en.py \\
-        --input results/phase5_v2_en/hard_all_40_en.jsonl \\
-        --output results/phase5_v2_en/quality_report_en.json \\
+    python scripts/generation/quality_check_en.py \\
+        --input problems_en.jsonl \\
+        --output quality_report_en.json \\
         --filter-pass \\
-        --filter-output results/phase5_v2_en/hard_all_40_en_filtered.jsonl
+        --filter-output problems_en_filtered.jsonl
 """
 
 import json
@@ -21,7 +21,8 @@ import time
 import argparse
 from typing import Optional
 
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for _d in ("generation", "evaluation", "thesis", "analysis"): sys.path.insert(0, os.path.join(_REPO, "scripts", _d))
 
 try:
     from openai import OpenAI

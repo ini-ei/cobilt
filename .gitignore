@@ -1,4 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+results/records/
 results/extracted/
+results/thesis/additional_experiments/runs/

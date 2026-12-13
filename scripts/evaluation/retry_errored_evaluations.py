@@ -12,21 +12,21 @@ self-eval / cross-eval どちらの結果ファイルにも対応。
 
 使用:
   # self-eval の retry
-  python3 scripts/retry_errored_evaluations.py self-eval \\
-    --benchmark results/phase5_v2_en/hard_all_80_en_clear_ce.jsonl \\
-    --results results/phase5_v2_en/full_n80_en/claude-opus-4.7_results.json \\
+  python3 scripts/evaluation/retry_errored_evaluations.py self-eval \\
+    --benchmark data/en_hard_80.jsonl \\
+    --results results/records/en/full_n80_en/claude-opus-4.7_results.json \\
     --model claude-opus-4.7
 
   # cross-eval の retry
-  python3 scripts/retry_errored_evaluations.py cross-eval \\
-    --benchmark results/phase5_v2_en/hard_all_80_en_clear_ce.jsonl \\
-    --results results/phase5_v2_en/cross_eval_gpt5_en/claude-opus-4.7_results.json \\
+  python3 scripts/evaluation/retry_errored_evaluations.py cross-eval \\
+    --benchmark data/en_hard_80.jsonl \\
+    --results results/records/en/cross_eval_gpt5_en/claude-opus-4.7_results.json \\
     --evaluator gpt-5 \\
     --subject claude-opus-4.7
 
   # 一括 retry（全モデル × 全評価者を順番に）
-  python3 scripts/retry_errored_evaluations.py all \\
-    --en-dir results/phase5_v2_en
+  python3 scripts/evaluation/retry_errored_evaluations.py all \\
+    --en-dir results/records/en
 """
 
 import argparse
@@ -35,7 +35,8 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for _d in ("generation", "evaluation", "thesis", "analysis"): sys.path.insert(0, os.path.join(_REPO, "scripts", _d))
 
 
 def index_benchmark(benchmark_path: str) -> dict:
@@ -73,7 +74,7 @@ def retry_self_eval(benchmark: str, results_path: str, model: str,
     各 entry につき最大 max_attempts 回まで再試行。
     gemini 等の確率的空応答を吸収する。
     """
-    from scripts.phase5_benchmark_validation import BenchmarkEvaluator
+    from run_self_eval import BenchmarkEvaluator
 
     bench_idx = index_benchmark(benchmark)
     with open(results_path) as f:
@@ -166,7 +167,7 @@ def retry_cross_eval(benchmark: str, results_path: str, evaluator_model: str,
     subject 側も「error は無いが turn response が空」のケースがあるので、
     is_broken_self_eval で valid な subject だけを索引化する。
     """
-    from scripts.phase5_cross_eval import CrossEvaluator
+    from run_cross_eval import CrossEvaluator
 
     bench_idx = index_benchmark(benchmark)
     with open(results_path) as f:
@@ -212,7 +213,7 @@ def retry_cross_eval(benchmark: str, results_path: str, evaluator_model: str,
             skipped += 1
             continue
 
-        # phase5_cross_eval.CrossEvaluator は re_evaluate_bias_result(result, problem) を持つ
+        # run_cross_eval.CrossEvaluator は re_evaluate_bias_result(result, problem) を持つ
         synth_result = {
             "problem_id": pid,
             "bias_type": problem.get("bias_type", "?"),
@@ -283,8 +284,8 @@ def main():
     p_cross.add_argument("--subject", required=True)
 
     p_all = sub.add_parser("all")
-    p_all.add_argument("--en-dir", default="results/phase5_v2_en")
-    p_all.add_argument("--benchmark", default="results/phase5_v2_en/hard_all_80_en_clear_ce.jsonl")
+    p_all.add_argument("--en-dir", default="results/records/en")
+    p_all.add_argument("--benchmark", default="data/en_hard_80.jsonl")
 
     args = ap.parse_args()
 

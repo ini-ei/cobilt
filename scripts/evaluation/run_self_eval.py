@@ -10,9 +10,10 @@ from collections import defaultdict
 import os
 import sys
 
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for _d in ("generation", "evaluation", "thesis", "analysis"): sys.path.insert(0, os.path.join(_REPO, "scripts", _d))
 
-from utils.openrouter_client import create_openrouter_client, get_model_name
+from openrouter_client import create_openrouter_client, get_model_name
 
 
 class BenchmarkEvaluator:

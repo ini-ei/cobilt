@@ -1,5 +1,31 @@
 # CogBias-MT Changelog
 
+## v1.7 repository reorganisation (2026-12-13)
+No existing judgment record and no number of the paper changes. Entries below this one keep the names that were current when they were written; the table maps them to the present names. The camera-ready state is preserved under tag `v1.3-wiiat-cr`.
+
+| Before | Now |
+|:---|:---|
+| `forgpu/` | `scripts/local_llm/` |
+| `scripts/aggregation/` | `scripts/analysis/` (paper statistics), `scripts/thesis/` (`thesis_*.py`), `scripts/evaluation/` (`reeval_*.py`, `regen_empty_trajectories.py`, `rejudge_cells.py`) |
+| `wiiat_numbers.py`, `results/rebuttal_checks/wiiat_numbers.json` | `scripts/analysis/paper_numbers.py`, `results/paper_stats/paper_numbers.json` |
+| `rebuttal_cluster_checks.py` / `rebuttal_twoway_cluster.py` / `rebuttal_loso.py` / `rebuttal_cross_eval_rho.py` / `rebuttal_verify_rejudge.py` | `cluster_permutation.py` / `twoway_cluster_bootstrap.py` / `leave_one_subject_out.py` / `cross_eval_rank_correlation.py` / `verify_rejudge.py` |
+| `rebuttal_recompute.sh` | `scripts/evaluation/repair_and_recompute.sh` |
+| `arxiv_stats_extended.py`, `arxiv_extended.json`, `arxiv_extended_stdout.txt` | `extended_stats.py`, `extended_stats.json`, `extended_stats_stdout.txt` |
+| `thesis_e5_translate.py`, `thesis_e5_analysis.py`, `e5_analysis.json` | `thesis_translate_ja_to_en.py`, `thesis_translation_contrast.py`, `translation_contrast.json` |
+| `results/rebuttal_checks/` | `results/paper_stats/` |
+| `results/camera_ready/` | `results/revision_runs/` |
+| `results/thesis/thesis_exp/` | `results/thesis/additional_experiments/` |
+| `figures/figure1_research_overview_wiiat.pdf`, `figures/fig2_disagreement_wiiat.pdf` | `figures/fig3_judge_strictness.pdf`, `figures/fig4_disagreement_direction.pdf` (the paper's Fig. 3 and Fig. 4) |
+| `scripts/generation/quality_check.py` (template for human review) | `scripts/generation/human_review_template.py` |
+| `phase5_v2/`, `phase5_v2_en/` (record folders of the authors' working tree, still used inside `thesis_exp_records.tar.gz`) | `results/records/ja/`, `results/records/en/` after `reproduce.sh` |
+
+- **Scripts now run from this repository.** They previously kept the paths and module names of the authors' working tree. `reproduce.sh` extracts the archives into `results/records/{ja,en}/` (and the thesis archive into `results/thesis/additional_experiments/runs/<run>/records/{ja,en}/`), the scripts resolve the repository root from their own location, import each other by the released file names, and print repository-relative paths. `scripts/analysis/paper_numbers.py` reproduces `results/paper_stats/paper_numbers.json` except the "rubric author, judge fixed" row, whose Sonnet-judge run is not released; the Claude-rubric sections read `results/revision_runs/exp_b_claude_rubric_*`. The thesis analyses reproduce the committed files under `results/thesis/`.
+- **Added** `scripts/generation/quality_check.py`, the LLM quality check for Japanese problems (the English counterpart `quality_check_en.py` was already included), `data/jp_hard_80_first40_ids.txt` (ids of the 40 Japanese problems generated first, used by the generator-version check), and `paper/CogBias-MT_WI-IAT2026_ja.pdf`, the authors' Japanese version of the conference paper.
+- **Added** `results/raw/en_patch_n80.tar.gz`: the `*_en_patch` folders of the authors' working tree (records for the six English problems regenerated after the first quality check). The same dialogues are already in the main English folders and every verdict used in the paper is identical; the loaders give the `_patch` copy precedence, and two judge confidence values differ, so including it lets the thesis' confidence analysis (`results/thesis/latent_validation.json`) be reproduced exactly.
+- **Refreshed** `results/aggregated/cross_eval_full.json` and `results/aggregated/bootstrap_ci_n80*.json`. They dated from the initial release and predated the record repairs of the camera-ready version (v1.3); they are now computed from the released records. The sycophancy blocks of the bootstrap files, which cannot be recomputed from the released archives, are unchanged.
+- **Removed** absolute paths of the authors' machine from `results/paper_stats/extended_stats_stdout.txt`.
+- README rewritten for the camera-ready results, the new layout and the citation.
+
 ## v1.6 thesis limitation-resolution round (2026-10-20)
 - `thesis_exp_records.tar.gz` now also contains `llama_fixed1/`, `llama_fixed2/` (LLaMA 4 re-judged with provider pinned to DigitalOcean; agrees with the original records in 92–93% / 90–91% of cells, so the 17%→40% shift in `rerun1` was a provider change), `v12_process/` (rubric v1.2 process criterion; judge spread widens 64.6→72.9pp), `e5_trans/` (20 JA problems translated to English, 4 frontier subjects' dialogues and 4 judges' verdicts; the JA–EN gap is mostly an item effect, the language effect is near zero or small), and `qwen_judge/` (Qwen3.5-122B as a fifth judge over all 1,120 dialogues × 2 turns; other judges' sensitivity / false-positive rates move ≤4.4pp).
 - New scripts: `thesis_e5_translate.py`, `thesis_e5_analysis.py`, `thesis_latent_5judge.py`, `forgpu/run_qwen_judge.sh`; `thesis_rejudge.py` gained `--provider`, `--base-url`, `--src-dir`, `--slug` and records `gen_id` / `provider` per call.
