@@ -26,6 +26,7 @@ No existing judgment record and no number of the paper changes. Entries below th
 - **Removed** absolute paths of the authors' machine from `results/paper_stats/extended_stats_stdout.txt`.
 - README rewritten for the camera-ready results, the new layout and the citation.
 - A Japanese README is kept on the [`ja` branch](https://github.com/ini-ei/cogbias-mt/tree/ja); that branch differs from `main` only in `README.md`.
+- `results/paper_stats/cluster_checks.json`: the echoed English self-evaluation rate of Gemini 3.1 Pro in the `spearman` block was 0.4625, written a few minutes before the last record repair of 2026-09-05; regenerated from the released records it is 0.475 (38/80), the value SUPPLEMENT.md already reports. ρ = 0.750, its interval and all 12 permutation results are unchanged.
 
 ## v1.6 thesis limitation-resolution round (2026-10-20)
 - `thesis_exp_records.tar.gz` now also contains `llama_fixed1/`, `llama_fixed2/` (LLaMA 4 re-judged with provider pinned to DigitalOcean; agrees with the original records in 92–93% / 90–91% of cells, so the 17%→40% shift in `rerun1` was a provider change), `v12_process/` (rubric v1.2 process criterion; judge spread widens 64.6→72.9pp), `e5_trans/` (20 JA problems translated to English, 4 frontier subjects' dialogues and 4 judges' verdicts; the JA–EN gap is mostly an item effect, the language effect is near zero or small), and `qwen_judge/` (Qwen3.5-122B as a fifth judge over all 1,120 dialogues × 2 turns; other judges' sensitivity / false-positive rates move ≤4.4pp).

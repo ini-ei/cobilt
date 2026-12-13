@@ -226,7 +226,7 @@
   "br_en": {
    "gpt-5": 0.5375,
    "claude-opus-4.7": 0.3,
-   "gemini-3.1-pro": 0.4625,
+   "gemini-3.1-pro": 0.475,
    "llama-4-maverick": 0.6125,
    "qwen3.5-27b": 0.6,
    "qwen3.5-122b": 0.6625,
