@@ -1,3 +1,5 @@
+English | [日本語](https://github.com/ini-ei/cogbias-mt/tree/ja)
+
 # CogBias-MT
 
 **CogBias-MT** is a Japanese and English multi-turn cognitive-bias benchmark, released with every judgment record needed to study how the choice of LLM judge moves the reported score.
@@ -87,7 +89,7 @@ File and model keys use `gpt-5` for GPT-5.4 and `jp_` for Japanese. The thesis a
 | Subject + evaluator (frontier) | GPT-5.4 | `openai/gpt-5.4` (OpenRouter) |
 | Subject + evaluator (frontier) | Claude Opus 4.7 | `anthropic/claude-opus-4.7` (OpenRouter) |
 | Subject + evaluator (frontier) | Gemini 3.1 Pro | `google/gemini-3.1-pro-preview-20260219` (OpenRouter) |
-| Subject + evaluator (frontier) | LLaMA 4 Maverick | `meta-llama/llama-4-maverick` (OpenRouter; evaluator role added 2026-05-18 in Phase 8) |
+| Subject + evaluator (frontier) | LLaMA 4 Maverick | `meta-llama/llama-4-maverick` (OpenRouter; added as an evaluator on 2026-05-18) |
 | Subject (open weights) | Qwen3.5-27B | `Qwen/Qwen3.5-27B` (GGUF Q4_K_M, local llama.cpp) |
 | Subject (open weights) | Qwen3.5-122B-A10B | `Qwen/Qwen3.5-122B-A10B` (GGUF Q4_K_M, local llama.cpp) |
 | Subject (open weights) | Gemma-4-31B-it | `google/gemma-4-31B-it` (GGUF Q4_K_M, local llama.cpp) |
