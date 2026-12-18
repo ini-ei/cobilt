@@ -1,7 +1,7 @@
 <svg width="640" height="430" viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
-<title>CogBias-MT evaluation schema: 5 judgment lines per subject response</title>
+<title>CoBiLT evaluation schema: 5 judgment lines per subject response</title>
 
-<text x="320" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#000">CogBias-MT evaluation schema — 5 judgment lines per subject response</text>
+<text x="320" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#000">CoBiLT evaluation schema — 5 judgment lines per subject response</text>
 
 <!-- left: one subject response -->
 <rect x="20" y="150" width="150" height="96" rx="6" fill="#EAEFF5" stroke="#2E3D52" stroke-width="1.4"/>

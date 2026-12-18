@@ -1,4 +1,4 @@
-# CogBias-MT — Supplementary Material
+# CoBiLT (formerly CogBias-MT) — Supplementary Material
 
 Companion to *"Judge Choice Systematically Moves Cognitive-Bias Benchmark
 Scores: Evidence from CogBias-MT"* (WI-IAT 2026, camera-ready). This document

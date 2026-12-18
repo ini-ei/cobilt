@@ -1,17 +1,19 @@
-[English](https://github.com/ini-ei/cogbias-mt/tree/main) | 日本語
+[English](https://github.com/ini-ei/cobilt/tree/main) | 日本語
 
-# CogBias-MT
+# CoBiLT
 
-**CogBias-MT** は、日本語と英語のマルチターン認知バイアスベンチマークです。評価に使う LLM（評価モデル）の選び方で報告されるスコアがどう動くかを調べられるよう、すべての判定記録と一緒に公開しています。
+**CoBiLT**（**Co**gnitive **Bi**as across **L**anguages and **T**urns）は、日本語と英語のマルチターン認知バイアスベンチマークです。評価に使う LLM（評価モデル）の選び方で報告されるスコアがどう動くかを調べられるよう、すべての判定記録と一緒に公開しています。
 
 - **4 種のバイアス**（確証、アンカリング、代表性、フレーミング）× **5 分野**（医療、法務、教育、労働、日常生活）× **4 問** ＝ **各言語 80 問**。日本語と英語はそれぞれ独立に作成しており、翻訳ではありません（計 160 問）。各問は 4 ターンの対話です（文脈、バイアスを誘導するターン、反証、修正後の回答）。
 - **被験モデル 7 つ**（フロンティア 4、オープンウェイト 3）× **2 言語** × 80 問 ＝ 1,120 対話。各対話を **5 つの系統**（専用の自己評価と、GPT-5.4・Claude Opus 4.7・Gemini 3.1 Pro・LLaMA 4 Maverick の 4 評価モデル）で判定した **5,600 件の評価レコード**を収録しています。
+
+2026 年 12 月までの名称は **CogBias-MT** で、WI-IAT 2026 の論文ではこの名称を使っています。変わったのは名称だけで、問題・ルーブリック・評価レコードは同じです。
 
 ## 論文
 
 | | |
 |:---|:---|
-| 会議論文 | E. Inui and Y. Fukuhara, "Judge Choice Systematically Moves Cognitive-Bias Benchmark Scores: Evidence from CogBias-MT," WI-IAT 2026。論文中の数値はリリースタグ [`v1.3-wiiat-cr`](https://github.com/ini-ei/cogbias-mt/tree/v1.3-wiiat-cr) に対応します。 |
+| 会議論文 | E. Inui and Y. Fukuhara, "Judge Choice Systematically Moves Cognitive-Bias Benchmark Scores: Evidence from CogBias-MT," WI-IAT 2026。論文中の数値はリリースタグ [`v1.3-wiiat-cr`](https://github.com/ini-ei/cobilt/tree/v1.3-wiiat-cr) に対応します。 |
 | 日本語版 | [`paper/CogBias-MT_ja.pdf`](paper/CogBias-MT_ja.pdf)。会議論文の著者による日本語版（11 ページ）です。`SUPPLEMENT.md` の S26 に記した II-B 節の訂正を反映しています。 |
 | 統計補足 | [`SUPPLEMENT.md`](SUPPLEMENT.md)（英語）。組合せごとの検定、予測値と残差、頑健性の確認、正誤表。 |
 
@@ -118,7 +120,7 @@ OPENROUTER_API_KEY=... python scripts/generation/quality_check.py \
 
 ## 卒業論文の解析
 
-このベンチマークを用いた卒業論文（「日英マルチターン認知バイアスベンチマーク CogBias-MT の構築と LLM-as-a-Judge における評価偏りの定量化・補正」、武蔵野大学、2027 年 1 月）では、人手のラベルを使わずに、評価モデルに由来する評価の偏りを解析しています。スクリプトは `scripts/thesis/`、出力は `results/thesis/` にあります。`reproduce.sh` で展開した記録の上で動き、API は呼びません。例外は `thesis_rejudge.py` で、追加実験の API 呼び出しを行います。その記録は `results/thesis/additional_experiments/thesis_exp_records.tar.gz` に収めています（2026-10-19〜20、OpenRouter。LLaMA 4 Maverick の提供元は呼び出し時に記録していません）。
+このベンチマークを用いた卒業論文（「日英マルチターン認知バイアスベンチマーク CoBiLT の構築と LLM-as-a-Judge における評価偏りの定量化・補正」、武蔵野大学、2027 年 1 月）では、人手のラベルを使わずに、評価モデルに由来する評価の偏りを解析しています。スクリプトは `scripts/thesis/`、出力は `results/thesis/` にあります。`reproduce.sh` で展開した記録の上で動き、API は呼びません。例外は `thesis_rejudge.py` で、追加実験の API 呼び出しを行います。その記録は `results/thesis/additional_experiments/thesis_exp_records.tar.gz` に収めています（2026-10-19〜20、OpenRouter。LLaMA 4 Maverick の提供元は呼び出し時に記録していません）。
 
 | スクリプト | 出力 | 計算する内容 |
 |---|---|---|
