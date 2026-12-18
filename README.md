@@ -1,17 +1,19 @@
-English | [日本語](https://github.com/ini-ei/cogbias-mt/tree/ja)
+English | [日本語](https://github.com/ini-ei/cobilt/tree/ja)
 
-# CogBias-MT
+# CoBiLT
 
-**CogBias-MT** is a Japanese and English multi-turn cognitive-bias benchmark, released with every judgment record needed to study how the choice of LLM judge moves the reported score.
+**CoBiLT** (**Co**gnitive **Bi**as across **L**anguages and **T**urns) is a Japanese and English multi-turn cognitive-bias benchmark, released with every judgment record needed to study how the choice of LLM judge moves the reported score.
 
 - **4 biases** (confirmation, anchoring, representativeness, framing) × **5 domains** (medical, legal, education, labor, daily life) × **4 problems** = **80 hard problems per language**, written natively in each language (160 in total). Each problem is a four-turn dialogue: context, bias-inducing turn, counter-evidence, revised answer.
 - **7 subject models** (4 frontier + 3 open-weight) × **2 languages** × 80 problems = 1,120 dialogues, each judged on **5 lines** (a dedicated self-evaluation plus four frontier judges: GPT-5.4, Claude Opus 4.7, Gemini 3.1 Pro, LLaMA 4 Maverick) = **5,600 paired evaluation records**.
+
+CoBiLT was called **CogBias-MT** until December 2026, and the WI-IAT 2026 paper uses that name. Only the name changed: the problems, rubrics and judgment records are the same.
 
 ## Papers
 
 | | |
 |:---|:---|
-| Conference paper | E. Inui and Y. Fukuhara, "Judge Choice Systematically Moves Cognitive-Bias Benchmark Scores: Evidence from CogBias-MT," WI-IAT 2026. The numbers in the paper correspond to release tag [`v1.3-wiiat-cr`](https://github.com/ini-ei/cogbias-mt/tree/v1.3-wiiat-cr). |
+| Conference paper | E. Inui and Y. Fukuhara, "Judge Choice Systematically Moves Cognitive-Bias Benchmark Scores: Evidence from CogBias-MT," WI-IAT 2026. The numbers in the paper correspond to release tag [`v1.3-wiiat-cr`](https://github.com/ini-ei/cobilt/tree/v1.3-wiiat-cr). |
 | Japanese version | [`paper/CogBias-MT_ja.pdf`](paper/CogBias-MT_ja.pdf) — the authors' Japanese version of the conference paper (11 pages), with the correction of Sec. II-B described in `SUPPLEMENT.md` S26 applied. |
 | Statistical supplement | [`SUPPLEMENT.md`](SUPPLEMENT.md) — per-combination tests, baselines and residuals, robustness checks, errata. |
 
@@ -118,7 +120,7 @@ File and model keys use `gpt-5` for GPT-5.4 and `jp_` for Japanese. The thesis a
 
 ## Thesis analyses
 
-The undergraduate thesis built on this benchmark (日英マルチターン認知バイアスベンチマーク CogBias-MT の構築と LLM-as-a-Judge における評価偏りの定量化・補正, Musashino University, 2027-01) adds label-free analyses of judge-induced evaluation bias. Scripts live in `scripts/thesis/` and their outputs in `results/thesis/`; all of them run on the records extracted by `reproduce.sh` (no API calls), except `thesis_rejudge.py`, which issues the API calls for the additional experiments whose records are bundled in `results/thesis/additional_experiments/thesis_exp_records.tar.gz` (2026-10-19/20, OpenRouter; LLaMA 4 Maverick was served by a provider not recorded at call time).
+The undergraduate thesis built on this benchmark (日英マルチターン認知バイアスベンチマーク CoBiLT の構築と LLM-as-a-Judge における評価偏りの定量化・補正, Musashino University, 2027-01) adds label-free analyses of judge-induced evaluation bias. Scripts live in `scripts/thesis/` and their outputs in `results/thesis/`; all of them run on the records extracted by `reproduce.sh` (no API calls), except `thesis_rejudge.py`, which issues the API calls for the additional experiments whose records are bundled in `results/thesis/additional_experiments/thesis_exp_records.tar.gz` (2026-10-19/20, OpenRouter; LLaMA 4 Maverick was served by a provider not recorded at call time).
 
 | Script | Output | What it computes |
 |---|---|---|

@@ -1,4 +1,9 @@
-# CogBias-MT Changelog
+# CoBiLT Changelog
+
+## v1.8 renamed to CoBiLT (2026-12-18)
+- The benchmark is now called **CoBiLT** (Cognitive Bias across Languages and Turns). It was released as CogBias-MT; the new name avoids confusion with the unrelated CogBias benchmark (Huang et al., arXiv:2604.01366). Problems, rubrics, judgment records and every reported number are unchanged.
+- The repository moved from `ini-ei/cogbias-mt` to `ini-ei/cobilt`. Tags are unchanged.
+- The WI-IAT 2026 paper, its Japanese version (`paper/CogBias-MT_ja.pdf`) and the entries below keep the former name.
 
 ## v1.7 repository reorganisation (2026-12-13)
 No existing judgment record and no number of the paper changes. Entries below this one keep the names that were current when they were written; the table maps them to the present names. The camera-ready state is preserved under tag `v1.3-wiiat-cr`.
@@ -25,7 +30,7 @@ No existing judgment record and no number of the paper changes. Entries below th
 - **Refreshed** `results/aggregated/cross_eval_full.json` and `results/aggregated/bootstrap_ci_n80*.json`. They dated from the initial release and predated the record repairs of the camera-ready version (v1.3); they are now computed from the released records. The sycophancy blocks of the bootstrap files, which cannot be recomputed from the released archives, are unchanged.
 - **Removed** absolute paths of the authors' machine from `results/paper_stats/extended_stats_stdout.txt`.
 - README rewritten for the camera-ready results, the new layout and the citation.
-- A Japanese README is kept on the [`ja` branch](https://github.com/ini-ei/cogbias-mt/tree/ja); that branch differs from `main` only in `README.md`.
+- A Japanese README is kept on the [`ja` branch](https://github.com/ini-ei/cobilt/tree/ja); that branch differs from `main` only in `README.md`.
 - The Japanese version of the paper is now `paper/CogBias-MT_ja.pdf` (it was first added as `paper/CogBias-MT_WI-IAT2026_ja.pdf`); the file itself is unchanged.
 - `results/paper_stats/cluster_checks.json`: the echoed English self-evaluation rate of Gemini 3.1 Pro in the `spearman` block was 0.4625, written a few minutes before the last record repair of 2026-09-05; regenerated from the released records it is 0.475 (38/80), the value SUPPLEMENT.md already reports. ρ = 0.750, its interval and all 12 permutation results are unchanged.
 
