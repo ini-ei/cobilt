@@ -14,7 +14,7 @@ CoBiLT was called **CogBias-MT** until December 2026, and the WI-IAT 2026 paper 
 | | |
 |:---|:---|
 | Conference paper | E. Inui and Y. Fukuhara, "Judge Choice Systematically Moves Cognitive-Bias Benchmark Scores: Evidence from CogBias-MT," WI-IAT 2026. The numbers in the paper correspond to release tag [`v1.3-wiiat-cr`](https://github.com/ini-ei/cobilt/tree/v1.3-wiiat-cr). |
-| Japanese version | [`paper/CogBias-MT_ja.pdf`](paper/CogBias-MT_ja.pdf) — the authors' Japanese version of the conference paper (11 pages), with the correction of Sec. II-B described in `SUPPLEMENT.md` S26 applied. |
+| Japanese version | [`paper/CoBiLT_ja.pdf`](paper/CoBiLT_ja.pdf) — the authors' Japanese version of the conference paper (11 pages), with the correction of Sec. II-B described in `SUPPLEMENT.md` S26 applied. It uses the name CoBiLT. |
 | Statistical supplement | [`SUPPLEMENT.md`](SUPPLEMENT.md) — per-combination tests, baselines and residuals, robustness checks, errata. |
 
 ## Key findings

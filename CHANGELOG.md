@@ -1,9 +1,12 @@
 # CoBiLT Changelog
 
+## v1.9 Japanese paper renamed (2026-12-19)
+- The Japanese version of the conference paper now uses the name CoBiLT and is `paper/CoBiLT_ja.pdf` (it was `paper/CogBias-MT_ja.pdf`). The changes are the benchmark name, the repository URL and a footnote on the title; the text, numbers and figures are the same. The English title printed under the Japanese one is the title of the WI-IAT 2026 paper and is unchanged.
+
 ## v1.8 renamed to CoBiLT (2026-12-18)
 - The benchmark is now called **CoBiLT** (Cognitive Bias across Languages and Turns). It was released as CogBias-MT; the new name avoids confusion with the unrelated CogBias benchmark (Huang et al., arXiv:2604.01366). Problems, rubrics, judgment records and every reported number are unchanged.
 - The repository moved from `ini-ei/cogbias-mt` to `ini-ei/cobilt`. Tags are unchanged.
-- The WI-IAT 2026 paper, its Japanese version (`paper/CogBias-MT_ja.pdf`) and the entries below keep the former name.
+- The WI-IAT 2026 paper and the entries below keep the former name.
 
 ## v1.7 repository reorganisation (2026-12-13)
 No existing judgment record and no number of the paper changes. Entries below this one keep the names that were current when they were written; the table maps them to the present names. The camera-ready state is preserved under tag `v1.3-wiiat-cr`.
