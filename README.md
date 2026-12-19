@@ -14,7 +14,7 @@
 | | |
 |:---|:---|
 | 会議論文 | E. Inui and Y. Fukuhara, "Judge Choice Systematically Moves Cognitive-Bias Benchmark Scores: Evidence from CogBias-MT," WI-IAT 2026。論文中の数値はリリースタグ [`v1.3-wiiat-cr`](https://github.com/ini-ei/cobilt/tree/v1.3-wiiat-cr) に対応します。 |
-| 日本語版 | [`paper/CogBias-MT_ja.pdf`](paper/CogBias-MT_ja.pdf)。会議論文の著者による日本語版（11 ページ）です。`SUPPLEMENT.md` の S26 に記した II-B 節の訂正を反映しています。 |
+| 日本語版 | [`paper/CoBiLT_ja.pdf`](paper/CoBiLT_ja.pdf)。会議論文の著者による日本語版（11 ページ）です。`SUPPLEMENT.md` の S26 に記した II-B 節の訂正を反映しています。名称は CoBiLT を使っています。 |
 | 統計補足 | [`SUPPLEMENT.md`](SUPPLEMENT.md)（英語）。組合せごとの検定、予測値と残差、頑健性の確認、正誤表。 |
 
 ## 主な結果
