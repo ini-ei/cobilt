@@ -9,6 +9,10 @@
 #
 # 使い方:
 #   bash scripts/analysis/run_bootstrap_ci_all.sh
+#
+# The committed results/aggregated/bootstrap_ci_n80.json and bootstrap_ci_n80_en.json also hold
+# syco / syco_by_type blocks. bootstrap_ci.py writes them when --syco-results-dir has records of the
+# 20-problem sycophancy pilot; those records are not in the release, so the files written here lack the blocks.
 
 set -uo pipefail
 

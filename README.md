@@ -39,7 +39,7 @@ An aggregate over a judge panel is therefore a score for that panel, not a judge
 | `results/thesis/` | Outputs of the thesis analyses; `additional_experiments/` holds the 2026-10 re-judging runs |
 | `scripts/generation/` | Problem generation, quality check, counter-evidence rewriting |
 | `scripts/evaluation/` | Self-evaluation and cross-evaluation drivers, OpenAI-compatible client, record-repair scripts |
-| `scripts/analysis/` | Statistics for the paper (`paper_numbers.py` recomputes the cited values) |
+| `scripts/analysis/` | Statistics for the paper (`paper_numbers.py` recomputes the cited values, `extended_stats.py` the extended statistics) |
 | `scripts/thesis/` | Thesis analyses (latent-class calibration, correction methods, re-judging) |
 | `scripts/local_llm/` | Script for running an open-weight model as a judge on a local GPU server (llama.cpp) |
 | `figures/` | Paper figures (PDF) and the evaluation schema |
@@ -56,6 +56,11 @@ The scripts need Python 3 and the packages listed in `requirements.txt` (`pip in
 bash reproduce.sh
 #    -> results/records/{ja,en}/...            extracted records (git-ignored)
 #    -> results/records/paper_numbers.json     compare with results/paper_stats/paper_numbers.json
+#    -> results/records/{ja,en}/bootstrap_ci_n80*.json   compare with results/aggregated/
+
+# 1b. Optional, after step 1: extended statistics of the supplement (S26) and exploratory JA/EN figures
+python scripts/analysis/extended_stats.py            # -> results/records/extended_stats.json, compare with results/paper_stats/extended_stats.json
+python scripts/analysis/plot_multilingual_figures.py # -> results/records/figures/*.png (not figures of the paper)
 
 # 2. Judge the existing answers with another model
 OPENROUTER_API_KEY=... python scripts/evaluation/run_cross_eval.py \
@@ -70,6 +75,11 @@ OPENROUTER_API_KEY=... python scripts/generation/multiturn_generator.py \
 OPENROUTER_API_KEY=... python scripts/generation/quality_check.py \
   --input new_problems.jsonl --output quality_report.json
 ```
+
+Two parts of the committed files are computed from records that are not released, so the recomputed files do not contain them. Every other value of `paper_numbers.json`, `extended_stats.json` and the bootstrap files is reproduced exactly.
+
+- The "rubric author, judge fixed" comparison needs a Claude Sonnet 4.6 judge run under the Claude-authored rubric. `paper_numbers.py` and `extended_stats.py` skip it; the committed values are `rubric_fixed` in `results/paper_stats/paper_numbers.json` and `table3_effects.rubric_fixed` in `results/paper_stats/extended_stats.json`.
+- `results/aggregated/bootstrap_ci_n80.json` and `bootstrap_ci_n80_en.json` carry `syco` and `syco_by_type` blocks for `gpt-5`, `claude-4-sonnet` and `llama-4-maverick`. They come from an early 20-problem Japanese sycophancy pilot that is not part of the benchmark; the same block is stored in both files, the English one included. `bootstrap_ci.py` writes these blocks only when `--syco-results-dir` points to such records.
 
 ### Record layout
 

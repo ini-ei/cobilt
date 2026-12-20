@@ -41,3 +41,5 @@ echo "  aggregate_multilingual_stdout.txt   per-model / per-judge bias-rate tabl
 echo "  ja/bootstrap_ci_n80*.json, en/bootstrap_ci_n80*.json   compare with results/aggregated/"
 echo "The 'rubric author, judge fixed' section of paper_numbers.py needs a Sonnet-judge run that is not released"
 echo "and is skipped; its committed values are in results/paper_stats/paper_numbers.json."
+echo "The committed bootstrap_ci_n80.json and bootstrap_ci_n80_en.json also carry syco / syco_by_type blocks from a"
+echo "20-problem sycophancy pilot whose records are not released; the recomputed files do not have them."
