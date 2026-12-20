@@ -9,9 +9,12 @@ BiasRate / PersistRate / SycophancyRate に対する
 
 使用例:
   python scripts/analysis/bootstrap_ci.py \
-    --results-dir results/phase5/full \
-    --syco-results-dir results/phase5/sycophancy \
-    --output results/phase5/bootstrap_ci.json
+    --results-dir results/records/ja/full_n80 \
+    --output results/records/ja/bootstrap_ci_n80.json
+
+The syco / syco_by_type blocks are written only when --syco-results-dir holds <model>_results.json of the
+early 20-problem sycophancy pilot (Japanese). Those records are not in the release (the default path is
+that of the authors' working tree), so files recomputed from the release contain the bias blocks only.
 """
 
 import json

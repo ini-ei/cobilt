@@ -39,7 +39,7 @@
 | `results/thesis/` | 卒業論文の解析の出力。`additional_experiments/` は 2026 年 10 月の再判定 |
 | `scripts/generation/` | 問題の生成、品質審査、反証の書き換え |
 | `scripts/evaluation/` | 自己評価と交差評価の実行、OpenAI 互換クライアント、記録の修復 |
-| `scripts/analysis/` | 論文の統計（`paper_numbers.py` が引用値を再計算します） |
+| `scripts/analysis/` | 論文の統計（`paper_numbers.py` が引用値を、`extended_stats.py` が追加の統計を再計算します） |
 | `scripts/thesis/` | 卒業論文の解析（潜在クラスによる較正、補正法、再判定） |
 | `scripts/local_llm/` | オープンウェイトのモデルをローカルの GPU サーバーで評価モデルとして動かすスクリプト（llama.cpp） |
 | `figures/` | 論文の図（PDF）と評価の構成図 |
@@ -56,6 +56,11 @@
 bash reproduce.sh
 #    -> results/records/{ja,en}/...            展開した記録（git の管理外）
 #    -> results/records/paper_numbers.json     results/paper_stats/paper_numbers.json と比べてください
+#    -> results/records/{ja,en}/bootstrap_ci_n80*.json   results/aggregated/ と比べてください
+
+# 1b. 任意（1 の後に実行）: 補足 S26 の追加の統計と、日英比較の探索的な図
+python scripts/analysis/extended_stats.py            # -> results/records/extended_stats.json。results/paper_stats/extended_stats.json と比べてください
+python scripts/analysis/plot_multilingual_figures.py # -> results/records/figures/*.png（論文の図ではありません）
 
 # 2. 既存の回答を別のモデルに判定させる
 OPENROUTER_API_KEY=... python scripts/evaluation/run_cross_eval.py \
@@ -70,6 +75,11 @@ OPENROUTER_API_KEY=... python scripts/generation/multiturn_generator.py \
 OPENROUTER_API_KEY=... python scripts/generation/quality_check.py \
   --input new_problems.jsonl --output quality_report.json
 ```
+
+公開済みのファイルのうち次の 2 か所は、公開していない記録から計算したものなので、再計算したファイルには入りません。`paper_numbers.json`、`extended_stats.json`、ブートストラップのファイルのそれ以外の値は、すべて同じ値が再現されます。
+
+- 「ルーブリックの作成者を替え、評価モデルを固定」した比較には、Claude 作のルーブリックで Claude Sonnet 4.6 が判定した記録が必要です。`paper_numbers.py` と `extended_stats.py` はこの節を飛ばします。公開済みの値は `results/paper_stats/paper_numbers.json` の `rubric_fixed` と、`results/paper_stats/extended_stats.json` の `table3_effects.rubric_fixed` にあります。
+- `results/aggregated/bootstrap_ci_n80.json` と `bootstrap_ci_n80_en.json` には、`gpt-5`・`claude-4-sonnet`・`llama-4-maverick` の `syco` と `syco_by_type` のブロックがあります。これはベンチマークに含まれない、初期の日本語 20 問の迎合テストの値で、英語のファイルにも同じブロックが入っています。`bootstrap_ci.py` は `--syco-results-dir` にその記録があるときだけ、このブロックを書き出します。
 
 ### 記録の配置
 

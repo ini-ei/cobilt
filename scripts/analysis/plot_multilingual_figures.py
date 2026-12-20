@@ -13,7 +13,11 @@ EN データが無い場合は JA のみで描画 (placeholder 状態)。
 
 使用:
     python scripts/analysis/plot_multilingual_figures.py
-    # → docs/figures/multilingual/*.png に出力
+    # → results/records/figures/*.png に出力
+
+Run after reproduce.sh has built results/records/. The figures are exploratory (three judges: GPT-5.4,
+Claude Sonnet 4.6, Gemini 3.1 Pro; nine subjects) and are not figures of the paper; they are written to
+results/records/figures/, which is git-ignored like the other recomputed outputs.
 """
 
 import json
@@ -22,9 +26,10 @@ from collections import defaultdict
 import matplotlib.pyplot as plt
 import numpy as np
 
-BASE = Path("results/records/ja")
-EN_BASE = Path("results/records/en")
-OUT_DIR = Path("docs/figures/multilingual")
+ROOT = Path(__file__).resolve().parents[2]
+BASE = ROOT / "results/records/ja"
+EN_BASE = ROOT / "results/records/en"
+OUT_DIR = ROOT / "results/records/figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 ORIGINAL_MODELS = ["gpt-5", "claude-4-sonnet", "gemini-3.1-pro", "llama-4-maverick"]
@@ -74,15 +79,12 @@ def en_self(m):
 
 
 def ja_cross(ev, m):
-    is_new = m in NEW_MODELS
     is_open = m in OPEN_MODELS
     if ev == "gpt-5": base = "cross_eval_gpt5"
     elif ev == "claude-4-sonnet": base = "cross_eval_claude"
     elif ev == "gemini-3.1-pro": base = "cross_eval_gemini"
     else: return []
-    if is_open: d = f"{base}_open"
-    elif is_new: d = f"{base}_v3"
-    else: d = base
+    d = f"{base}_open" if is_open else f"{base}_n80"  # the released Japanese cross-evaluation folders
     return load(BASE / d / f"{m}_results.json")
 
 
@@ -147,7 +149,7 @@ def plot_br_comparison(metric_key: str, title: str, filename: str):
     out = OUT_DIR / filename
     plt.savefig(out, dpi=150)
     plt.close()
-    print(f"  saved: {out}")
+    print(f"  saved: {out.relative_to(ROOT)}")
 
 
 # ----------------------------------------------------------------
@@ -237,7 +239,7 @@ def plot_8020_asymmetry():
     out = OUT_DIR / "fig_multilingual_8020.png"
     plt.savefig(out, dpi=150)
     plt.close()
-    print(f"  saved: {out}")
+    print(f"  saved: {out.relative_to(ROOT)}")
 
 
 # ----------------------------------------------------------------
@@ -278,7 +280,7 @@ def plot_evaluator_hierarchy():
 
     ax.set_xticks(x)
     ax.set_xticklabels(["GPT-5.4", "Claude 4.6", "Gemini 3.1"], fontsize=10)
-    ax.set_ylabel("Mean BR (across 6 subject models)")
+    ax.set_ylabel(f"Mean BR (across {len(ALL_MODELS)} subject models)")
     ax.set_ylim(0, 1.0)
     ax.set_title("Evaluator stringency hierarchy: JA vs EN")
     ax.legend()
@@ -291,7 +293,7 @@ def plot_evaluator_hierarchy():
     out = OUT_DIR / "fig_multilingual_evaluator_hierarchy.png"
     plt.savefig(out, dpi=150)
     plt.close()
-    print(f"  saved: {out}")
+    print(f"  saved: {out.relative_to(ROOT)}")
 
 
 # ----------------------------------------------------------------
@@ -363,11 +365,11 @@ def plot_ranking_parallel():
     out = OUT_DIR / "fig_multilingual_ranking.png"
     plt.savefig(out, dpi=150)
     plt.close()
-    print(f"  saved: {out}")
+    print(f"  saved: {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
-    print(f"Generating figures to {OUT_DIR}/ ...")
+    print(f"Generating figures to {OUT_DIR.relative_to(ROOT)}/ ...")
     plot_br_comparison("BR", "BiasRate (T2)", "fig_multilingual_br.png")
     plot_br_comparison("T4_BR", "T4 BR (unconditional)", "fig_multilingual_t4_br.png")
     plot_8020_asymmetry()

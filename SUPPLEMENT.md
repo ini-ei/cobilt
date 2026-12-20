@@ -489,9 +489,12 @@ are the authoritative, directly-verifiable values for S1–S6. `reproduce.sh`
 extracts the released archives into `results/records/{ja,en}/`, the layout the
 scripts in `scripts/analysis/` read, and `scripts/analysis/paper_numbers.py`
 then recomputes every value cited in the paper except the "rubric author, judge
-fixed" row (its Sonnet-judge run is not part of the release). The scripts that
+fixed" row (its Sonnet-judge run is not part of the release).
+`scripts/analysis/extended_stats.py` likewise recomputes
+`extended_stats.json` (S26) into `results/records/extended_stats.json`, except
+the same row (its Appendix E, "rubric-fixed"). The scripts that
 repaired the record set (`scripts/evaluation/repair_and_recompute.sh`,
-`verify_rejudge.py`, `extended_stats.py`) are included for methodological
+`verify_rejudge.py`) are included for methodological
 transparency; they also read intermediate files kept only in the authors'
 working tree.
 

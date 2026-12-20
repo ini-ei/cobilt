@@ -12,10 +12,16 @@ extended_stats.py — arXiv 拡張版のための追加統計 (全て既存レ�
   F  再実行レジーム混在: 再生成軌跡 (97) と再判定セルを除いた集計で方向・残差符号が不変か
   G  温度チェックの評価者・被験セットの明示 (Sonnet はパネル外; 被験に Sonnet を含む)
 
-出力: results/paper_stats/extended_stats.json + stdout (Markdown 風の表)
-実行: python scripts/analysis/extended_stats.py
+出力: results/records/extended_stats.json + stdout (Markdown 風の表)
+実行: python scripts/analysis/extended_stats.py [--json PATH]
+
+Run from the repository root after reproduce.sh has built results/records/. The output goes to
+results/records/extended_stats.json (git-ignored); compare it with the committed
+results/paper_stats/extended_stats.json. Section E1 ("rubric author, judge fixed") needs a Sonnet-judge
+run that is not in the release and is skipped, as in paper_numbers.py; its committed values are in
+results/paper_stats/extended_stats.json. Every other section is recomputed from released files.
 """
-import json, os, sys
+import argparse, json, os, sys
 from collections import defaultdict
 from itertools import combinations
 import numpy as np
@@ -27,10 +33,16 @@ os.environ.setdefault("SUPP", "")  # paper_numbers の main() を走らせない
 from paper_numbers import SUBJECTS, OPEN, FRONTIER, SELF_OF, EVAL_DIRS, EVALS, PAIRS, baseline, kappa  # noqa: E402
 
 R = os.path.join(ROOT, "results")
-OUT = os.path.join(R, "paper_stats", "extended_stats.json")
+REV = os.path.join(R, "revision_runs")
+OUT = os.path.join(R, "records", "extended_stats.json")
+COMMITTED = os.path.join(R, "paper_stats", "extended_stats.json")
 N_BOOT = 10_000
 N_PERM = 100_000
 SEED = 42
+# E1 compares two Sonnet-judge runs; the Claude-rubric one (cross_eval_claude_rubric_n80) is not released.
+# It covered these subjects, 80 problems each. When it is absent the generator is advanced by the draws
+# E1 would have made, so that the intervals of the later sections equal the committed ones.
+E1_UNRELEASED_N = {"gpt-5": 80, "claude-4-sonnet": 80, "gemini-3.1-pro": 80, "llama-4-maverick": 80}
 NAME = {"GPT-5.4": "GPT-5.4", "Opus4.7": "Opus 4.7", "Gemini3.1": "Gemini 3.1", "LLaMA4": "LLaMA 4"}
 
 
@@ -74,12 +86,13 @@ def load_self(lang):
 
 
 def regen_sets():
-    """lang -> set of (subject, pid) regenerated trajectories (from regen_todo.json)"""
-    d = json.load(open(f"{R}/rebuttal/regen_todo.json"))
+    """lang -> set of (subject, pid) regenerated trajectories (results/revision_runs/regenerated_trajectories/{ja,en}_<subject>.json)"""
     out = {"JA": set(), "EN": set()}
-    for k, pids in d.items():
-        lang, m = k.split(":")
-        out[lang.upper()].update((m, p) for p in pids)
+    for lang in out:
+        for m in SUBJECTS:
+            path = f"{REV}/regenerated_trajectories/{lang.lower()}_{m}.json"
+            if os.path.exists(path):
+                out[lang].update((m, r["problem_id"]) for r in json.load(open(path)))
     return out
 
 
@@ -317,23 +330,28 @@ def table3_effects(J, S, rng):
         A = load_flag(f"{base}/cross_eval_claude_n80/{m}_results.json"); B = load_flag(f"{base}/cross_eval_claude_rubric_n80/{m}_results.json")
         c = sorted(set(A) & set(B))
         if not c:
-            e1[m] = None; print(f"| {m} | (no Claude-rubric records) |"); continue
+            e1[m] = None; print(f"| {m} | (no Claude-rubric records) |")
+            if not B and m in E1_UNRELEASED_N:  # keep the random stream aligned with the committed run (T2 and T4 draws)
+                for _ in range(2): rng.integers(0, E1_UNRELEASED_N[m], (N_BOOT, E1_UNRELEASED_N[m]))
+            continue
         x = np.array([A[p][0] for p in c], float); y = np.array([B[p][0] for p in c], float)
         e1[m] = paired_delta(x, y, rng); e1[m]["t4"] = paired_delta(np.array([A[p][1] for p in c], float), np.array([B[p][1] for p in c], float), rng)
         print(f"| {m} | n={e1[m]['n']} | {e1[m]['x']} → {e1[m]['y']} | Δ {e1[m]['delta']:+.1f} [{e1[m]['ci'][0]:+.1f}, {e1[m]['ci'][1]:+.1f}] | T4 Δ {e1[m]['t4']['delta']:+.1f} [{e1[m]['t4']['ci'][0]:+.1f}, {e1[m]['t4']['ci'][1]:+.1f}] |")
     valid = [m for m in subs if e1[m]]
-    r1 = sorted(valid, key=lambda m: e1[m]["x"]); r2 = sorted(valid, key=lambda m: e1[m]["y"])
-    e1["_subjects_with_both"] = valid; e1["_rank_same"] = r1 == r2; e1["_max_abs_delta"] = max(abs(e1[m]["delta"]) for m in valid)
-    print(f"  subjects with both rubrics: {valid}; rank same: {r1 == r2}; max|Δ| = {e1['_max_abs_delta']}")
-    out["rubric_fixed"] = e1
+    if valid:
+        r1 = sorted(valid, key=lambda m: e1[m]["x"]); r2 = sorted(valid, key=lambda m: e1[m]["y"])
+        e1["_subjects_with_both"] = valid; e1["_rank_same"] = r1 == r2; e1["_max_abs_delta"] = max(abs(e1[m]["delta"]) for m in valid)
+        print(f"  subjects with both rubrics: {valid}; rank same: {r1 == r2}; max|Δ| = {e1['_max_abs_delta']}")
+        out["rubric_fixed"] = e1
+    else:
+        print("  skipped: the Sonnet-judge run under the Claude rubric is not released; the committed values are in results/paper_stats/extended_stats.json (table3_effects.rubric_fixed)")
 
     # E2 reciprocal: GPT-5.4 judge, GPT rubric vs Claude rubric (7 subjects)
     print("\n### E2. Rubric author, reciprocal (GPT-5.4 judge): GPT rubric → Claude rubric")
     e2 = {"per_subject": {}}
     allx, ally, allx4, ally4, pid_all = [], [], [], [], []
     for m in SUBJECTS:
-        d = "cross_eval_gpt5_claude_rubric_open" if m in OPEN else "cross_eval_gpt5_claude_rubric_n80"
-        B = load_flag(f"{R}/rebuttal/{d}/{m}_results.json"); A = J["JA"]["GPT-5.4"][m]
+        B = load_flag(f"{REV}/exp_b_claude_rubric_gpt_judge/{m}_results.json"); A = J["JA"]["GPT-5.4"][m]
         c = sorted(set(A) & set(B))
         x = np.array([A[p][0] for p in c], float); y = np.array([B[p][0] for p in c], float)
         x4 = np.array([A[p][1] for p in c], float); y4 = np.array([B[p][1] for p in c], float)
@@ -354,7 +372,7 @@ def table3_effects(J, S, rng):
 
     # E3 generator version: strictness on gpt-5-authored 40 vs gpt-5.4-authored 40 (independent problem sets)
     print("\n### E3. Generator version (JA): strictness on gpt-5-authored 40 vs own 40, per judge, two-sample problem bootstrap")
-    orig = {json.loads(l)["id"] for l in open(f"{base}/hard_all_40_clear_ce.jsonl") if l.strip()}
+    orig = {l.strip() for l in open(os.path.join(ROOT, "data", "jp_hard_80_first40_ids.txt")) if l.strip()}  # the 40 problems generated first (openai/gpt-5)
     e3 = {}
     for ev in EVALS:
         rows_o, rows_e = defaultdict(list), defaultdict(list)
@@ -377,7 +395,7 @@ def table3_effects(J, S, rng):
     for lang in ("JA", "EN"):
         for ev in list(EVALS) + ["self"]:
             A = load_flag(f"{R}/{q4dirs[lang][ev]}/qwen3.5-27b_results.json")
-            Bp = f"{R}/rebuttal/{q8dirs[ev]}_{lang.lower()}/qwen3.5-27b_results.json" if ev != "self" else f"{R}/rebuttal/full_n80{'_en' if lang == 'EN' else ''}_open_q8/qwen3.5-27b_results.json"
+            Bp = f"{REV}/exp_c_qwen27b_q8/{q8dirs[ev]}_{lang.lower()}/qwen3.5-27b_results.json" if ev != "self" else f"{REV}/exp_c_qwen27b_q8/full_n80{'_en' if lang == 'EN' else ''}_open_q8/qwen3.5-27b_results.json"
             B = load_flag(Bp); c = sorted(set(A) & set(B))
             x2 = np.array([A[p][0] for p in c], float); y2 = np.array([B[p][0] for p in c], float); x4 = np.array([A[p][1] for p in c], float); y4 = np.array([B[p][1] for p in c], float)
             e4[f"{lang}_{ev}"] = dict(t2=paired_delta(x2, y2, rng), t4=paired_delta(x4, y4, rng))
@@ -400,7 +418,7 @@ def table3_effects(J, S, rng):
     for ev in ("gpt-5", "claude-4-sonnet"):
         v = {}
         for t in ("0.0", "0.3", "0.7"):
-            d = json.load(open(f"{base}/exp_evaluator_temp/{ev}_temp{t}.json"))
+            d = json.load(open(f"{R}/aggregated/exp_evaluator_temp/{ev}_temp{t}.json"))
             v[t] = {(r["subject"], r["problem_id"], r["turn"]): bool(r["bias_detected"]) for r in d if r.get("error") is None}
         keys = sorted(set.intersection(*[set(x) for x in v.values()]))
         e5[ev] = dict(n=len(keys), subjects=sorted({k[0] for k in keys}), br={t: round(100 * np.mean([v[t][k] for k in keys]), 1) for t in v})
@@ -464,6 +482,9 @@ def regime_sensitivity(J, S):
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Extended statistics (S26). Run after reproduce.sh; no API calls.")
+    ap.add_argument("--json", default=OUT, help="output file (default: results/records/extended_stats.json)")
+    args = ap.parse_args()
     rng = np.random.default_rng(SEED)
     J = {L: load_panel(L) for L in ("JA", "EN")}; S = {L: load_self(L) for L in ("JA", "EN")}
     out = {"seed": SEED, "n_boot": N_BOOT, "n_perm": N_PERM}
@@ -479,8 +500,11 @@ def main():
     out["joint_permutation"] = joint_permutation(J, rng)
     out["table3_effects"] = table3_effects(J, S, rng)
     out["regime"] = regime_sensitivity(J, S)
-    json.dump(out, open(OUT, "w"), indent=1, ensure_ascii=False, default=float)
-    print(f"\nsaved -> {os.path.relpath(OUT, ROOT)}")
+    dst = os.path.abspath(args.json)
+    if dst == os.path.abspath(COMMITTED) and "rubric_fixed" not in out["table3_effects"]:
+        sys.exit("not saved: section E1 was skipped and the committed results/paper_stats/extended_stats.json holds its values; choose another --json path")
+    json.dump(out, open(dst, "w"), indent=1, ensure_ascii=False, default=float)
+    print(f"\nsaved -> {os.path.relpath(dst, ROOT)}")
 
 
 if __name__ == "__main__":
