@@ -49,6 +49,8 @@
 
 コマンドはすべてリポジトリのルートで実行します。この README のパスはすべてルートからの相対パスです。
 
+スクリプトの実行には Python 3 と `requirements.txt` のパッケージが必要です（`pip install -r requirements.txt`。記載のバージョンは Python 3.12 で確認しました）。`reproduce.sh` だけなら numpy と scipy で動きます。
+
 ```bash
 # 1. 記録を展開し、論文の数値を再計算する（API は呼びません）
 bash reproduce.sh
