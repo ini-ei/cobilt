@@ -1,5 +1,8 @@
 # CoBiLT Changelog
 
+## v1.10 requirements.txt (2026-12-21)
+- Added `requirements.txt`: the Python packages the scripts import (numpy, scipy, pandas, statsmodels, matplotlib, openai, python-dotenv), pinned to the versions with which `reproduce.sh` was re-run on Python 3.12. The recomputed `paper_numbers.json` and bootstrap intervals match the committed values. No script, record or number changes.
+
 ## v1.9 Japanese paper renamed (2026-12-19)
 - The Japanese version of the conference paper now uses the name CoBiLT and is `paper/CoBiLT_ja.pdf` (it was `paper/CogBias-MT_ja.pdf`). The changes are the benchmark name, the repository URL and a footnote on the title; the text, numbers and figures are the same. The English title printed under the Japanese one is the title of the WI-IAT 2026 paper and is unchanged.
 

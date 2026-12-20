@@ -49,6 +49,8 @@ An aggregate over a judge panel is therefore a score for that panel, not a judge
 
 All commands are run from the repository root; every path in this README is relative to it.
 
+The scripts need Python 3 and the packages listed in `requirements.txt` (`pip install -r requirements.txt`; the pinned versions were checked on Python 3.12). `reproduce.sh` needs only numpy and scipy.
+
 ```bash
 # 1. Rebuild the record tree and recompute the paper's numbers (no API calls)
 bash reproduce.sh

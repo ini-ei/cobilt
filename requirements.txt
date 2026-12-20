@@ -1,0 +1,10 @@
+# Python packages imported by the scripts in this repository.
+# Versions are those with which reproduce.sh was last checked (Python 3.12).
+# reproduce.sh needs numpy and scipy only.
+numpy==2.0.2
+scipy==1.13.1
+pandas==2.3.3         # scripts/analysis/twoway_cluster_bootstrap.py
+statsmodels==0.14.6   # scripts/analysis/twoway_cluster_bootstrap.py, scripts/analysis/extended_stats.py
+matplotlib==3.9.4     # scripts/analysis/plot_multilingual_figures.py
+openai==2.6.1         # scripts that call a model API (generation, evaluation)
+python-dotenv==1.2.4  # scripts that call a model API
